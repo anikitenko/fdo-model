@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fdo-model:record:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "split", "family", "lineage", "bucket", "task", "prompt", "target", "evidence", "oracle", "quality"],
+  "properties": {
+    "schema": { "const": "record/v1" },
+    "id": { "$ref": "#/$defs/id" },
+    "split": { "enum": ["train", "validation", "held-out"] },
+    "family": { "$ref": "#/$defs/id" },
+    "lineage": { "$ref": "#/$defs/id" },
+    "bucket": { "enum": ["domain", "general"] },
+    "task": { "enum": ["qa", "plan", "design", "sdk", "author", "repair", "abstain", "coding", "conversation"] },
+    "prompt": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": { "enum": ["system", "user", "assistant"] },
+          "content": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "target": { "$ref": "#/$defs/text" },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "version", "ref"],
+        "properties": {
+          "source": { "$ref": "#/$defs/id" },
+          "version": { "$ref": "#/$defs/text" },
+          "ref": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "oracle": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "expected"],
+        "properties": {
+          "kind": { "enum": ["rubric", "exact", "fixture", "forbid"] },
+          "expected": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disposition", "decision"],
+      "properties": {
+        "disposition": { "enum": ["example", "pending", "accepted", "rejected", "withdrawn"] },
+        "decision": { "$ref": "#/$defs/text" }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$" },
+    "text": { "type": "string", "pattern": "\\S" }
+  }
+}

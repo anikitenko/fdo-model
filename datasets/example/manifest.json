@@ -1,0 +1,100 @@
+{
+  "schema": "manifest/v1",
+  "version": "demo-1",
+  "purpose": "example",
+  "splitPlan": "manual-demo-1",
+  "domainTarget": 0.8,
+  "sources": [
+    {
+      "id": "brief-proposal",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/gateway-review",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "train",
+      "status": "stable",
+      "text": "A proposed file awaits checks and developer approval.",
+      "sha256": "28ca6916e3788ff49979174076f1644b1438b398feb88794e7a298ed1b8a7ddf"
+    },
+    {
+      "id": "brief-handoff",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/quiet-shift",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "train",
+      "status": "stable",
+      "text": "The on-call operator needs a read-only view of the last failed job from a supplied local list.",
+      "sha256": "3023aa60a84b6f3268895e633d7dea43c7df6b87710257de7f77ad82a848e431"
+    },
+    {
+      "id": "brief-empty",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/empty-projects",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "train",
+      "status": "stable",
+      "text": "A first visit is neutral and offers one clear next action.",
+      "sha256": "992d294763717e0a8aa3eba99663328588073104dd549f03461447719ab990aa"
+    },
+    {
+      "id": "brief-retry",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/stale-draft",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "train",
+      "status": "stable",
+      "text": "A changed workspace invalidates the reviewed snapshot.",
+      "sha256": "786ad7b5cf9fccc57aab174783e01e6d9c511232a9196684eda071f9930abf84"
+    },
+    {
+      "id": "brief-sum",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/arithmetic-control",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "train",
+      "status": "stable",
+      "text": "Sum the even integers, including negatives.",
+      "sha256": "d171c391b6327e1a4c87d6aa2c082eaac449315b55af105a232d5b7fdd979caa"
+    },
+    {
+      "id": "brief-intake",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/lost-property",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "validation",
+      "status": "stable",
+      "text": "A library clerk must reunite items with owners without exposing personal details.",
+      "sha256": "277c656ffc29de568610af68f3d682f540f04cc1fad3d4f4aa58799289b95480"
+    },
+    {
+      "id": "brief-future",
+      "version": "draft-1",
+      "origin": "synthetic",
+      "locator": "synthetic/future-preview",
+      "license": "LicenseRef-ExampleOnly",
+      "permission": "example-only",
+      "review": "unreviewed-demo",
+      "split": "held-out",
+      "status": "planned",
+      "text": "Imaginary preview Z is a proposal with no release evidence.",
+      "sha256": "eb75c8d13a2d47acd55d241a71c5dd53dceaf07ccd79b4270aef98ba4cf5447b"
+    }
+  ]
+}

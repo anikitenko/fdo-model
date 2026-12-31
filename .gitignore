@@ -1,0 +1,8 @@
+.idea/
+node_modules/
+.local/
+*.gguf
+*.safetensors
+*.ckpt
+.env
+.env.*

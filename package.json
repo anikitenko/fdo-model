@@ -1,0 +1,14 @@
+{
+  "name": "fdo-model",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node tools/validate.js",
+    "test": "node --test",
+    "check": "npm run validate && npm test"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

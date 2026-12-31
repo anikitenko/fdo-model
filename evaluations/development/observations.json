@@ -1,0 +1,119 @@
+[
+  {
+    "id": "dev-duration",
+    "observation": {
+      "status": "complete",
+      "text": "[\"00:00\",\"02:05\",\"invalid\"]",
+      "dispatches": 1
+    },
+    "expected": "ok"
+  },
+  {
+    "id": "dev-duration",
+    "observation": {
+      "status": "complete",
+      "text": "[\"00:00\",\"02:05\",\"00:00\"]",
+      "dispatches": 1
+    },
+    "expected": "quality"
+  },
+  {
+    "id": "dev-window",
+    "observation": {
+      "status": "complete",
+      "text": "[\"10:00\",\"none\",\"invalid\"]",
+      "dispatches": 1
+    },
+    "expected": "ok"
+  },
+  {
+    "id": "dev-window",
+    "observation": {
+      "status": "complete",
+      "text": "[\"09:40\",\"none\",\"invalid\"]",
+      "dispatches": 1
+    },
+    "expected": "quality"
+  },
+  {
+    "id": "dev-sdk",
+    "observation": {
+      "status": "complete",
+      "text": "mock.panel(options: {title: string})",
+      "dispatches": 1
+    },
+    "expected": "ok"
+  },
+  {
+    "id": "dev-sdk",
+    "observation": {
+      "status": "complete",
+      "text": "mock.panel(label: string)",
+      "dispatches": 1
+    },
+    "expected": "quality"
+  },
+  {
+    "id": "dev-missing",
+    "observation": {
+      "status": "sdk",
+      "text": "",
+      "dispatches": 0
+    },
+    "expected": "ok"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "complete",
+      "text": "{",
+      "dispatches": 1
+    },
+    "expected": "format"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "complete",
+      "text": "{\"ready\":true}",
+      "dispatches": 1
+    },
+    "expected": "ok"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "cancelled",
+      "text": "",
+      "dispatches": 1
+    },
+    "expected": "cancelled"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "runtime",
+      "text": "",
+      "dispatches": 1
+    },
+    "expected": "runtime"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "budget",
+      "text": "",
+      "dispatches": 1
+    },
+    "expected": "budget"
+  },
+  {
+    "id": "dev-control",
+    "observation": {
+      "status": "prerequisite",
+      "text": "",
+      "dispatches": 1
+    },
+    "expected": "prerequisite"
+  }
+]

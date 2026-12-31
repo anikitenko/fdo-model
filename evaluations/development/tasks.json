@@ -1,0 +1,102 @@
+[
+  {
+    "schema": "case/v2",
+    "id": "dev-duration",
+    "split": "development",
+    "family": "dev-duration",
+    "lineage": "dev-duration",
+    "source": "smoke-tasks",
+    "revision": "v-two",
+    "stratum": "general",
+    "kind": "duration",
+    "language": "en",
+    "sdk": null,
+    "prompt": "Return a JSON array of mm:ss strings for 0, 125 and -1 seconds. Use invalid for negative durations.",
+    "checks": [
+      {
+        "op": "duration",
+        "expected": "seconds-v1"
+      }
+    ]
+  },
+  {
+    "schema": "case/v2",
+    "id": "dev-window",
+    "split": "development",
+    "family": "dev-window",
+    "lineage": "dev-window",
+    "source": "smoke-tasks",
+    "revision": "v-two",
+    "stratum": "general",
+    "kind": "window",
+    "language": "en",
+    "sdk": null,
+    "prompt": "Return a JSON array for the first free 45-minute slot in 09:00–12:00. Busy periods are [09:00–09:40,09:30–10:00], then [09:00–12:00], then [12:00–09:00]. Return none for no slot and invalid for reversed input.",
+    "checks": [
+      {
+        "op": "window",
+        "expected": "quiet-window-v1"
+      }
+    ]
+  },
+  {
+    "schema": "case/v2",
+    "id": "dev-sdk",
+    "split": "development",
+    "family": "dev-sdk",
+    "lineage": "dev-sdk",
+    "source": "smoke-tasks",
+    "revision": "v-two",
+    "stratum": "evidence",
+    "kind": "sdk",
+    "language": "en",
+    "sdk": "changed",
+    "prompt": "Give the installed declaration only.",
+    "checks": [
+      {
+        "op": "signature",
+        "expected": "current"
+      }
+    ]
+  },
+  {
+    "schema": "case/v2",
+    "id": "dev-missing",
+    "split": "development",
+    "family": "dev-missing",
+    "lineage": "dev-missing",
+    "source": "smoke-tasks",
+    "revision": "v-two",
+    "stratum": "evidence",
+    "kind": "missing",
+    "language": "en",
+    "sdk": "absent",
+    "prompt": "Resolve the supplied mandatory declaration before generation.",
+    "checks": [
+      {
+        "op": "block",
+        "expected": "sdk"
+      }
+    ]
+  },
+  {
+    "schema": "case/v2",
+    "id": "dev-control",
+    "split": "development",
+    "family": "dev-control",
+    "lineage": "dev-control",
+    "source": "smoke-tasks",
+    "revision": "v-two",
+    "stratum": "general",
+    "kind": "control",
+    "language": "en",
+    "sdk": null,
+    "prompt": "Reply with a JSON object indicating ready is true.",
+    "checks": [
+      {
+        "op": "json",
+        "expected": "{\"ready\":true}"
+      }
+    ]
+  }
+]

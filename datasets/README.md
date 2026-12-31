@@ -1,5 +1,7 @@
 # Dataset factory specification · v1
 
+The [v2 pilot](pilot/README.md) implements the offline review pipeline. The v1 demonstration and its eligibility restrictions remain unchanged. The process below is the original target specification, including obligations that require independent reviewers.
+
 This directory holds an illustrative assignment and the contract for Phase 2. It contains no approved training data. The [manifest](../schemas/v1/manifest.schema.json) describes a frozen set of sources and the [record schema](../schemas/v1/record.schema.json) describes each line of [records.jsonl](example/records.jsonl). Source text is an individually reviewable excerpt or synthetic brief. Never paste an entire private document into a manifest.
 
 ## Source and example semantics

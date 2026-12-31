@@ -1,5 +1,7 @@
 # Qualification protocol Q1 · prospective
 
+See the [Phase 2 runner and ablation](PHASE2.md) for executable controls, limitations and remaining independent custody gates.
+
 Freeze this protocol, fixtures and gates before observing candidate outputs. These are proposed engineering thresholds for a first local product, with no measured results. A protocol revision after exposure starts a new comparison with fresh independent cases. No judge model, network service or subjective preference vote is needed.
 
 ## Panels and custody

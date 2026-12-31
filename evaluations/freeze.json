@@ -1,0 +1,34 @@
+{
+  "protocol": "Q1-offline-v2",
+  "files": {
+    "evaluations/PHASE2.md": "a9afb650120e4c4b1a8f5843e10f11e2132593adbcf3a4941d7048d8b0e0d21a",
+    "evaluations/README.md": "b01fda5246c8ad27cc4f260fa4aafae7d89f950024ce48c32ca3538d98dab15d",
+    "evaluations/ablation.json": "884bb92c90efd08846d74ece60d1784908b5731e1293971cb0418ba1ed8426aa",
+    "evaluations/development/observations.json": "3f476b1b3d7be3fbf64f2f80a75d3818d43ae0fa7b41944ad5e3698f8457e578",
+    "evaluations/development/tasks.json": "3a69a9c039bc444fd0b4fda6b40ad93993ee71f3c06b4436a3251ace37e98600",
+    "evaluations/validation/panel.txt": "806c932686bba9c211cba5563511faa1e77a6c2e9e6e1931c985acd1393604d2",
+    "knowledge/approvals.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/fixtures/pack.json": "0dc3046099fbb3409b5ae5d86a3f4744deb4905d798feef3fae0579d0441a719",
+    "knowledge/fixtures/sdk.json": "b38fd1ec1b6ff502a9e805d040e0e2ebba50996048b37f8786d86a630bebd7d6",
+    "schemas/v2/case.json": "a1c38ef7df145c24324187b9b2684f8aa23e669e640b79e787827017e4a472df",
+    "schemas/v2/inventory.json": "ccbce8db6ff2b4e281e41e8b163cadcf4a66814d2dd3b7d59675372ea7237e26",
+    "schemas/v2/result.json": "5979af93a47c96b7d7a4fc2d40cdcd132c1c7017145b6c5440414f48645e660c",
+    "tools/custody.js": "16e872a89d5d7ba0ad036af0e1e699b9a932eb6bb7e5b51c7db1ef23423df03e",
+    "tools/evaluate.js": "88b0dd606780d55376b8be65fd075d3b0d42effbf9ad8f42a1e6a0a43b582a31",
+    "tools/lib/common.js": "fe9cba9ab80eca8e4f88a5c41a74f356dd28c7215d379c1d39fb998d2d009d87",
+    "tools/lib/knowledge.js": "d9842360cbecd82b851dbc9e1a7c1a291a13b51ee898f4d8a56c774dc47252ff",
+    "tools/lib/panels.js": "aa8531ba46cab757fddee427f4b41b742d232e6756e0459a648277e9763ed7bf",
+    "tools/lib/runner.js": "94b113ac1b0787a9d8d43b1f8548ffd70fdada0bdf9d069a9d2255eaea539d6c",
+    "tools/runtime.js": "93af2024f167cf3c0147286d0c6f05a50cc82ac307ca514cde7dda451bac6173",
+    ".nvmrc": "a2e342fda451679eb902477294d81cbdaef188031853e42712fae1fb563de4d9",
+    ".node-version": "a2e342fda451679eb902477294d81cbdaef188031853e42712fae1fb563de4d9",
+    ".npmrc": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a",
+    "package.json": "685270da6b28a53fe57351c4b090131823925ffed18ca2be19e6f69cb878febe",
+    "package-lock.json": "72d27d8dc7669d659833a520c921895777115cf94d1aad8a312d1b89f06567ab"
+  },
+  "validation": "a9dd7624ef64156653feac7035271ef8ec36d4f3aa944e00ca70c557d4acf006",
+  "runtime": {
+    "node": "26.15.1",
+    "npm": "11.21.3"
+  }
+}

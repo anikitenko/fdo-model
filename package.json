@@ -2,11 +2,23 @@
   "name": "fdo-model",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "validate": "node tools/validate.js",
     "test": "node --test",
-    "check": "npm run validate && npm test"
+    "check": "npm run validate && npm test && npm run verify",
+    "build": "node tools/build.js",
+    "verify": "node tools/build.js verify"
   },
   "devDependencies": {
     "ajv": "8.20.0"

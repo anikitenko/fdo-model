@@ -1,5 +1,13 @@
 # Knowledge lifecycle
 
+## Phase 2 implementation
+
+[publicPack](../tools/lib/knowledge.js) validates a closed public envelope, exact product version, pack version, declaration hashes, source locators, revisions, license and explicit approval digest. Each approval entry binds `id`, `fileDigest` (raw UTF-8), `digest` (canonical pack), `product`, `asOf` (UTC day) and `withdrawn` (pack or claim IDs). The standard build reads only named files beneath `knowledge/public/`. The [approval list](approvals.json) is empty. No actual public knowledge is authorized for export.
+
+Resolve on a fixed day in the half-open interval from effective date to expiry. A successor suppresses the predecessor from its start, even after later withdrawal or expiry. A shipped claim requires a release locator. Planned and unknown claims keep their labels. A digest binds a reviewed declaration, but cannot authenticate ownership or prove the claim. Before use, recheck approvals, current dates, source bytes and the real release record. Preserve withdrawal history between snapshots.
+
+The [fictional pack](fixtures/pack.json) uses simulated license and release fields to test the lifecycle only. The [SDK fixtures](fixtures/sdk.json) deliberately use a mock namespace. Missing, unsupported, stale or mismatched mandatory data blocks dispatch. A stale optional guide cannot change an installed declaration. The [read-only integration report](../docs/integration.md) records separately verified 1.17.0 installation evidence. These local mocks cannot validate a real SDK installation.
+
 The base model, optional knowledge and client policy are independent. A standalone client can work with no packs. When asked for an exact SDK answer without adequate evidence, explain the general approach and request the missing version or declaration. Never claim a call exists from memory alone.
 
 | Layer | Owner and update | Rule |

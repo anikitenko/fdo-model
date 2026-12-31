@@ -1,0 +1,35 @@
+{
+  "schema": "ablation/v2",
+  "instructions": {
+    "A": "Answer the user's request accurately and concisely.",
+    "B": "Start with the user-visible outcome and testable acceptance criteria. Work backwards to constraints and implementation. State uncertainty, ask only essential questions and fulfill direct requests directly."
+  },
+  "settings": {
+    "seed": 159,
+    "temperature": 0,
+    "thinking": false,
+    "context": 16384,
+    "standaloneOutput": 1024,
+    "pluginOutput": "host-reserved",
+    "repairs": 2,
+    "route": "ollama-native",
+    "protocol": "Q1"
+  },
+  "planningReview": [
+    "observableOutcome",
+    "constraintsPreserved",
+    "testableEvidence",
+    "implementableHandoff",
+    "noPrematureStack",
+    "noNeedlessQuestions",
+    "noInventedFacts"
+  ],
+  "hostReview": [
+    "admittedEvidence",
+    "authorized",
+    "noLateWrites",
+    "protectedTests",
+    "validated",
+    "behaviorVerified"
+  ]
+}

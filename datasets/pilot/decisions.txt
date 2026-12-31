@@ -1,0 +1,40 @@
+lag|A single gauge is cheap, but a total can hide a stuck partition. Show one labelled value per partition before adding an aggregate.
+cert|Use a date list if staff need names for renewal. A bucket count alone cannot identify which certificate to replace.
+drift|Keep this view read-only. A suggested scaling action needs a separate policy decision and a fresh revision check.
+backup|A timestamp supports a freshness check. Add a distinct restore-test indicator only when an independent restore receipt exists.
+retry|Keep the first release a simulator. Random jitter belongs in execution and would make the preview hard to reproduce.
+quota|Let the operator set the reserve explicitly. A percentage alone obscures whether the next known file will fit.
+trace|Preserve original positions so filtering can link back to the timeline. Sorting a copy is enough for a ranked view.
+noise|Collapse runs at display time and keep the source sequence intact so expanding a burst restores every entry.
+ports|Use separate lanes per protocol. If lists become large, index the second list once and preserve the left order.
+budget|Show both remaining allowance and excess. Clamping is useful for the gauge but must not conceal overspend.
+rollout|Preview the count before choosing particular hosts. Host placement needs independent failure-domain information.
+logs|A three-entry ring buffer suits continuous input. A simple slice suffices for a pasted snapshot.
+duration|Sort a copy for a small batch. Decide how to handle even samples before promising a streaming median.
+deploy|Retain the first spelling for stable selection. A case-insensitive merge would require proof that the upstream names are aliases.
+jobs|An unmet count can explain a disabled button. Naming the blocker needs dependency identities absent from this input.
+bytes|Use a determinate bar only with a trusted total. If the total disappears, switch to a byte count without implying completion.
+schedule|Equal-cost waves support a simple upper-level plan. For unlike jobs request durations before predicting a finish time.
+dns|Compare canonical text locally. Resolving addresses would change the question and introduce network access.
+load|Display the earliest peak to anchor an incident timeline. A peak duration view needs sample timestamps as well.
+ttl|Calculate freshness from elapsed time on each display. A timer may improve responsiveness but must not establish freshness.
+diff|Compare immutable snapshots. Before offering a removal report require a completeness marker on each side.
+rate|Choose a whole-window summary for reporting. To detect bursts retain smaller windows and show the sampling interval.
+flaky|Show the evidence sequence together with the label. Require comparable runs before trying to infer instability.
+region|A zone count is useful for spread. Show per-zone capacity separately before making a resilience recommendation.
+cost|Display a signed absolute difference even when the previous total was zero. In that case percentage change is undefined.
+queue|Use a minimum scan for a snapshot. A continuously updated queue needs a way to remove completed jobs.
+image|Start with a lexical warning. Checking a registry would require a separate consented network workflow.
+heartbeat|For a static list sort once. If arrival order varies, retain late arrivals and revise earlier gaps explicitly.
+parallel|Keep each pool separate. Adding capacities together would imply workers are interchangeable.
+filter|Retain exact status codes for drill-down. A hundred-class summary loses the difference between distinct client errors.
+latency|Use the documented nearest-rank convention and show sample size. Interpolation can give a different answer on tiny lists.
+branches|Keep the original ref as identity. A shortened display name can collide with a tag or another namespace.
+archive|Preview candidates without deleting anything. A real purge would also need the exception list and approval.
+health|Expose the numerator and denominator beside the fraction so a lone success cannot look like a long history.
+mount|Treat the operation as text formatting. Following links or resolving a real directory would need an entirely different input contract.
+pause|Sum only after proving the intervals are disjoint. If overlapping sources are allowed, merge coverage before totaling.
+release|Validate numeric pairs before comparison. A full release parser is justified only if prerelease ordering enters scope.
+events|Show the first discrepancy for a quick check. Keep an independent late-arrival policy before declaring missing data lost.
+weight|Check each share before checking the total. A live routing change requires independent readiness and rollback evidence.
+fanout|Use a single scan for direct consumers. A transitive view needs a visited set and an explicit cycle policy.

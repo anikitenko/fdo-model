@@ -1,3 +1,4 @@
+import './runtime.js';
 import { loadExample, validateCorpus } from './corpus.js';
 
 try {

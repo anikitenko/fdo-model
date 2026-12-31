@@ -1,0 +1,52 @@
+{
+  "schema": "allocation/v2",
+  "allocationDigest": "01ad9470dda85119c0b1470203f399948f22548722d61097672530ab7d3047a0",
+  "coverage": {
+    "ecosystem": {
+      "architecture": 3,
+      "sdk": 3,
+      "design": 3,
+      "product": 3
+    },
+    "planning": {
+      "vague": 2,
+      "specified": 2,
+      "conflict": 2,
+      "criteria": 2,
+      "handoff": 2,
+      "direct": 2
+    },
+    "plugin": {
+      "simple": 8,
+      "medium": 8,
+      "repair": 8
+    },
+    "evidence": {
+      "changed": 2,
+      "obsolete": 2,
+      "missing": 2,
+      "stale": 2,
+      "conflict": 2,
+      "answerable": 2
+    },
+    "general": {
+      "dialogue": 4,
+      "coding": 4,
+      "reasoning": 4
+    },
+    "host": {
+      "denied": 1,
+      "scope": 1,
+      "cancel": 1,
+      "snapshot": 1,
+      "protected": 1,
+      "oversize": 1,
+      "resume": 1,
+      "fallback": 1
+    }
+  },
+  "caseDigest": null,
+  "approved": 0,
+  "sealed": 0,
+  "required": 80
+}

@@ -1,5 +1,7 @@
 # Smallest useful experiment
 
+The [Phase 2 amendment](../docs/phase-3.md) expands the original two-checkpoint plan below to three and adds a controlled [instruction ablation](../evaluations/PHASE2.md). All current drafts remain pending.
+
 **Design only.** This directory intentionally contains no trainer, model files or credentials. Model acquisition and local inference are later work. Require separate authorization for training, any hosted inference and any paid resources. No hosted service is needed for this design.
 
 ## Untuned baseline first

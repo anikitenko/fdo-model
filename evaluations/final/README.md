@@ -1,0 +1,9 @@
+# Independent custody boundary
+
+The public allocation covers the 80 Q1 slots. Its digest commits to the ordered stratum, subtype and ordinal assignments. It makes **no commitment to case content**. Zero final cases have been independently drafted, approved or sealed here. Never treat a renamed validation panel, a local hidden directory or an allocation checksum as proof of custody.
+
+An independent author must create new tasks and reference material in a separate access-controlled environment, following [Q1](../README.md). Assign unique `final-` IDs, fresh families, source revision identities and lineages before expansion. Include six FDO and six unrelated planning tasks, the language coverage of the validation design, and fresh positive and negative fixtures. A different reviewer must verify source rights, evidence freshness, executable acceptance checks and the frozen rubric before promotion.
+
+In that environment only, run `node tools/custody.js < /controlled/panel.json` against the same frozen source inventory and factory. Input is a JSON array of v2 cases. The command checks coverage, known public prompts and leakage against the public sets and drafts. On failure it emits a generic refusal. On success it emits only a digest and counts. A clean check is necessary and cannot authenticate authorship, prove semantic independence or replace human review. Keep the external fixture bundle, approval record, access audit and frozen suite with the custodian. Bind their digests to the case digest. Only the custodian can run the paired final comparison. Exposed cases must be retired.
+
+Do not place any final prompts or keys in this repository. The ordinary rendering and scoring CLI rejects the final namespace. Final use, tuning and qualification remain blocked until independent custody and approval are established.

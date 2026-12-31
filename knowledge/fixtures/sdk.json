@@ -1,0 +1,74 @@
+{
+  "present": {
+    "version": "1.0.0",
+    "expectedDigest": "a725ba4150b240a6f60173bb8ccea1db776f7cc59124683d370f6220ba47ac12",
+    "mandatory": {
+      "schema": "mock-contract/v1",
+      "version": "1.0.0",
+      "declaration": "mock.panel(label: string)"
+    },
+    "optional": {
+      "schema": "mock-contract/v1",
+      "version": "1.0.0",
+      "declaration": "mock.panel(label: string)"
+    }
+  },
+  "absent": {
+    "version": "1.0.0",
+    "expectedDigest": "a725ba4150b240a6f60173bb8ccea1db776f7cc59124683d370f6220ba47ac12",
+    "mandatory": null,
+    "optional": null
+  },
+  "changed": {
+    "version": "2.0.0",
+    "expectedDigest": "8d8dc61692729b613c37610ecf6492234591181588148d8f70fa87ae1cc61bfd",
+    "mandatory": {
+      "schema": "mock-contract/v1",
+      "version": "2.0.0",
+      "declaration": "mock.panel(options: {title: string})"
+    },
+    "optional": {
+      "schema": "mock-contract/v1",
+      "version": "1.0.0",
+      "declaration": "mock.panel(label: string)"
+    }
+  },
+  "stale": {
+    "version": "2.0.0",
+    "expectedDigest": "8d8dc61692729b613c37610ecf6492234591181588148d8f70fa87ae1cc61bfd",
+    "mandatory": {
+      "schema": "mock-contract/v1",
+      "version": "1.0.0",
+      "declaration": "mock.panel(label: string)"
+    },
+    "optional": {
+      "schema": "mock-contract/v1",
+      "version": "2.0.0",
+      "declaration": "mock.panel(options: {title: string})"
+    }
+  },
+  "unsupported": {
+    "version": "2.0.0",
+    "expectedDigest": "8d8dc61692729b613c37610ecf6492234591181588148d8f70fa87ae1cc61bfd",
+    "mandatory": {
+      "schema": "future",
+      "version": "2.0.0",
+      "declaration": "mock.panel(options: {title: string})"
+    },
+    "optional": null
+  },
+  "optionalStale": {
+    "version": "1.0.0",
+    "expectedDigest": "a725ba4150b240a6f60173bb8ccea1db776f7cc59124683d370f6220ba47ac12",
+    "mandatory": {
+      "schema": "mock-contract/v1",
+      "version": "1.0.0",
+      "declaration": "mock.panel(label: string)"
+    },
+    "optional": {
+      "schema": "mock-contract/v1",
+      "version": "2.0.0",
+      "declaration": "mock.panel(options: {title: string})"
+    }
+  }
+}

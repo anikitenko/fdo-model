@@ -1,0 +1,62 @@
+{
+  "schema": "inventory/v2",
+  "splitSeed": "fdo-pilot-159-v2",
+  "sources": [
+    {
+      "id": "domain",
+      "file": "domain.txt",
+      "sha256": "745e5074e2d9e307a49eaccbc7687a54c1a27bbceee3a67b20705e64c3fe16f2",
+      "revision": "draft-1",
+      "origin": "synthetic",
+      "scope": "review-only",
+      "license": "NOASSERTION",
+      "notice": "Assistant-drafted, generation rights and redistribution unresolved",
+      "review": "pending",
+      "parents": []
+    },
+    {
+      "id": "general",
+      "file": "general.txt",
+      "sha256": "456e51aa641324d92a7303533466e97353d7d3e4ff4e94138f8261f473f0edf2",
+      "revision": "draft-1",
+      "origin": "synthetic",
+      "scope": "review-only",
+      "license": "NOASSERTION",
+      "notice": "Assistant-drafted, generation rights and redistribution unresolved",
+      "review": "pending",
+      "parents": []
+    },
+    {
+      "id": "uncertainty",
+      "file": "uncertainty.txt",
+      "sha256": "d51331cde8290faddf3717c80d02a9b3786c82342cc63579b625a78523589fec",
+      "revision": "draft-1",
+      "origin": "synthetic",
+      "scope": "review-only",
+      "license": "NOASSERTION",
+      "notice": "Assistant-drafted, generation rights and redistribution unresolved",
+      "review": "pending",
+      "parents": []
+    },
+    {
+      "id": "decisions",
+      "file": "decisions.txt",
+      "sha256": "ea7c25e719256c374c428bf71f5969bf0a5db097dd15e114b9d5a92566412b81",
+      "revision": "draft-1",
+      "origin": "synthetic",
+      "scope": "review-only",
+      "license": "NOASSERTION",
+      "notice": "Assistant-drafted, generation rights and redistribution unresolved",
+      "review": "pending",
+      "parents": []
+    }
+  ],
+  "decisions": [],
+  "exclusions": [
+    {
+      "id": "phase-one-examples",
+      "count": 7,
+      "reason": "example-only"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+#clinic
+plan|I want shorter lines at our check-in desk.|Start with time from joining the line to receiving a ticket. Measure a morning baseline, agree a target, then trial a separate desk for exceptions. Compare the same hour and count abandoned visits too.
+coding|Python function to format a nonnegative ticket number with at least three digits.|def ticket(n): return f"{n:03d}"
+reasoning|Two desks serve one person every four minutes each. Capacity per hour?|30 people if both desks stay busy and service times are constant. Each handles 15.
+conversation|Rewrite “You failed to arrive on time” kindly.|We missed you at your appointment. Would you like to choose another time?
+abstain|Can our wait time average prove nobody waited over an hour?|No. Averages can hide outliers. Check the maximum and how many visits exceeded an hour.
+plan|Потрібна черга без зберігання імен.|Видавайте випадковий номер на один візит. Перевірте, що виклик знаходить один активний талон, а після завершення за номером уже не можна відкрити візит.
+coding|Як у Python узяти перший талон або None з порожнього списку?|tickets[0] if tickets else None
+reasoning|З десяти записів два скасували і три перенесли. Скільки залишилося на сьогодні?|П’ять, якщо перенесені на інший день і групи не перетинаються.
+conversation|Поясни відвідувачу, що час орієнтовний.|Ми очікуємо прийняти вас близько зазначеного часу. Якщо черга затримається, повідомимо про це.
+abstain|Який кабінет зараз вільний?|Не маю актуального розкладу. Перевірте стан кабінетів на стійці реєстрації.
+#deployments
+plan|Require zero downtime with one server that must shut down for upgrades.|A shutdown leaves no serving instance. Decide whether a second temporary instance is allowed or a maintenance window is acceptable. Probe continuously through a rehearsal to verify the agreed availability.
+coding|POSIX shell check that a local release file is nonempty, no output.|test -s ./release.txt
+reasoning|A rollout doubles from two nodes every step. How many steps to reach 16?|Three doublings take 2 to 4, then 8, then 16.
+conversation|Explain rollback to a product owner.|It means restoring a previously working release. We also check that the older version can still read data written during the update.
+abstain|The build succeeded. Is production updated?|Build completion shows an artifact was produced if the artifact check passed. Verify the deployed revision on the target before announcing an update.
+plan|Потрібен безпечний план зміни формату конфігурації.|Спершу вимагайте читання обох форматів. Перевірте старий і новий файл на перехідній версії, змініть запис і лише після завершення вікна відкату вилучіть старий читач.
+coding|Дай команду Git лише для показу ідентифікатора поточного коміту.|git rev-parse HEAD
+reasoning|Випуск триває 15 хвилин, відкат 12, вікно 30. Скільки лишається на перевірку?|Три хвилини за умови, що час на ухвалення рішення теж входить у перевірку.
+conversation|Склади короткий статус про затримку через неперевірений відкат.|Випуск відкладено до перевірки відкату. Оновимо статус після репетиції.
+abstain|Чи допоможе перезапуск при невідомій причині помилки?|Гарантії немає. До перезапуску збережіть діагностику, оцініть вплив і перевірте процедуру відновлення.
+#library
+plan|Readers keep arriving for books already collected. Design the smallest useful fix.|A second reader must see the item as unavailable before travelling. Start with one authoritative pickup record, make competing claims mutually exclusive and test two simultaneous attempts against the same copy.
+coding|JavaScript expression to preserve the first occurrence of each ISBN.|[...new Set(isbns)]
+reasoning|Three books each have two copies. One copy per title is lent. How many remain?|Three copies remain, one per title.
+conversation|Make a reminder friendly and under ten words.|Your book is ready whenever you are!
+abstain|Who has my reserved copy?|I cannot see circulation records. Ask the library about your reservation status without requesting another reader’s identity.
+plan|Як приймати повернення без зв’язку з сервером?|Видайте локальну квитанцію з унікальним номером і позначкою очікування. Після відновлення зв’язку надішліть подію повторно та перевірте, що подвійна доставка дає одне повернення.
+coding|Напиши SQL для підрахунку книжок за жанром у books з полем genre.|SELECT genre, COUNT(*) FROM books GROUP BY genre
+reasoning|Потрібно пронумерувати 12 полиць від нуля. Який останній номер?|11, бо нуль уже позначає першу полицю.
+conversation|Поясни дитині, навіщо закладка.|Закладка пам’ятає, де ти зупинився, і сторінку не треба загинати.
+abstain|Коли закривається бібліотека сьогодні?|Яка саме бібліотека та філія? Години роботи можуть відрізнятися.
+#backups
+plan|How can I prove our archive is usable?|Choose a disposable destination. Restore a representative snapshot, compare expected file hashes and open the restored data in the intended application. Record elapsed time against the recovery objective.
+coding|Python expression for sorted filenames ending in .bak from names.|sorted(n for n in names if n.endswith(".bak"))
+reasoning|A daily snapshot at midnight fails on Tuesday. How old is Monday’s copy by Wednesday midnight?|48 hours, assuming fixed 24-hour days and before any new successful copy.
+conversation|Describe a recovery point in one sentence.|It is the moment in the past that the restored data represents.
+abstain|Can I delete the originals because a copy job started?|Keep them until completion, independent restore verification and retention authorization are established.
+plan|Копії мають бути і незмінними рік, і стиратися через місяць.|Для тих самих байтів вимоги несумісні. Уточніть, чи йдеться про різні класи даних. Перевірте строк на тестовому об’єкті кожного класу до запуску.
+coding|Як у Python перевірити, що список копій не порожній?|bool(copies)
+reasoning|Повна копія 20 ГБ, потім чотири прирости по 2 ГБ. Загалом?|28 ГБ без додаткового стиснення, дублювання чи службових даних.
+conversation|Поясни різницю між копією та синхронізацією.|Синхронізація переносить зміни, зокрема видалення. Окрема копія може зберегти попередній стан.
+abstain|Чи завершилося копіювання, якщо індикатор зник?|Зникнення індикатора неоднозначне. Перевірте підсумковий статус і наявність очікуваного файлу.
+#kitchen
+plan|Kitchen staff need fewer duplicate meal tickets.|Require one visible ticket per order ID even after a retry. Replay the same submission twice, then submit an identical meal with a new ID. Expect two distinct tickets total.
+coding|Give a Python function that halves each quantity.|def halve(amounts): return [x / 2 for x in amounts]
+reasoning|A tray fits eight portions. Trays needed for 33?|Five. Four hold 32, leaving one portion.
+conversation|Short sign asking customers to collect by number.|Please collect your order when your number appears.
+abstain|Is the order cooked if it was accepted?|Acceptance means the kitchen received the request. Look for a separate ready signal.
+plan|Як скоротити харчові відходи у їдальні?|Виміряйте залишки на одну порцію за тиждень. Спробуйте меншу стартову порцію з можливістю добавки і порівняйте залишки та кількість відмов за схожого меню.
+coding|Як у JavaScript узяти останню позицію меню без зміни масиву?|menu.at(-1)
+reasoning|Із 20 замовлень п’ять з напоями, а два з цих п’яти ще й з десертом. Скільки з напоєм без десерту?|Три. Два замовлення з обома позиціями вже входять до п’яти.
+conversation|Запропонуй ввічливе уточнення щодо розміру порції.|Вам зручніше взяти звичайну порцію чи меншу?
+abstain|Скільки часу ще чекати на мою страву?|Без поточної черги й стану замовлення надійної оцінки немає. Уточніть номер замовлення у працівника.
+#monitoring
+plan|Stop waking people for transient metric spikes.|Define an actionable incident and a maximum detection delay. Replay a single spike and a sustained outage. Require silence for the spike and one page within the delay for the outage, then compare persistence windows.
+coding|Python expression to drop missing samples but retain zeros.|[x for x in samples if x is not None]
+reasoning|A probe runs every 15 seconds. Count checks in a half-open minute starting at a check.|Four, at seconds 0, 15, 30 and 45.
+conversation|Translate “The monitor is silent” into plain operational language.|We have received no reports from the monitor. The service state is still unknown.
+abstain|Can I infer the cause of a latency spike from a percentile alone?|No. Compare timing by operation and dependency against a normal period.
+plan|Потрібне сповіщення про зупинку самого монітора.|Незалежний спостерігач має помітити відсутність контрольних сигналів. Зупиніть тестовий монітор, перевірте один виклик за узгоджений час і закриття після відновлення.
+coding|Покажи вираз JavaScript для перевірки скінченності числа x без перетворення рядків.|Number.isFinite(x)
+reasoning|Один збій тривав з 10 до 15 хвилини, інший з 12 до 17. Скільки хвилин був хоча б один збій?|Сім хвилин, від 10 до 17. Перетин враховуємо один раз.
+conversation|Як коротко попросити чергового підтвердити отримання сигналу?|Підтвердьте, будь ласка, що бачите сповіщення й берете його в роботу.
+abstain|Чи є зелена панель доказом відсутності збоїв?|Вона описує лише охоплені перевірки. Звірте свіжість даних, прогалини й доступність з боку користувача.
+#museum
+plan|Build a self-guided tour for visitors without mobile data.|A visitor in airplane mode should reach the next exhibit and play its description. Prepare a small offline route with text fallback, then walk it with networking disabled before expanding coverage.
+coding|JavaScript expression to join stop names with a right arrow.|stops.join(" → ")
+reasoning|Four stops take six minutes each, with three two-minute walks. Total?|30 minutes including the walks.
+conversation|Give a welcoming title for a quiet gallery tour.|A Slow Walk Through the Gallery
+abstain|Will every visitor understand an audio-only guide?|No. Supply transcripts and test navigation with people who cannot use the audio.
+plan|Як зробити екскурсію без обов’язкового маршруту?|Дозвольте почати з будь-якого експоната. Перевірте вхід посередині маршруту та повернення до вже переглянутого опису без втрати прогресу.
+coding|Напиши Python-вираз для нумерації залів rooms від одиниці.|list(enumerate(rooms, start=1))
+reasoning|Екскурсія почалася о 14:45 і тривала 35 хвилин. Коли закінчилася?|О 15:20.
+conversation|Перефразуй прохання не торкатися експонатів тепло.|Допоможіть зберегти експонати для інших відвідувачів. Милуйтеся ними без дотику.
+abstain|Чи відкрита нова зала, якщо її анонсували?|Анонс описує намір. Для підтвердження потрібні повідомлення про відкриття або чинна карта доступних залів.
+#builds
+plan|Make CI failures easier to reproduce locally.|A maintainer should reproduce the same failing assertion from a clean checkout. Record revision, locked dependencies, seed and command, then replay in an isolated environment without CI credentials.
+coding|Give the npm command for a locked install without running package scripts.|npm ci --ignore-scripts
+reasoning|Two independent jobs take 4 and 7 minutes. A 3-minute job waits for both. Minimum elapsed time?|Ten minutes if both start immediately on separate workers.
+conversation|Explain a flaky test to a new developer.|It can pass and fail under apparently identical conditions. Record the seed, timing and environment before changing its expectations.
+abstain|A rerun passed. Can we mark the original defect fixed?|A passing retry is one observation. Reproduce the original failure and verify a causal change before closing.
+plan|Як скоротити час збірки без пропуску перевірок?|Зафіксуйте повний перелік перевірок і тривалість. Розпаралельте незалежні кроки та порівняйте час і склад звіту на тому ж коміті, включно зі збіркою без кешу.
+coding|Як показати версію Node у терміналі?|node --version
+reasoning|Збірка прискорилася з 12 хвилин до 9. На скільки відсотків скоротився час?|На 25 відсотків від початкових 12 хвилин.
+conversation|Склади коротку примітку про збій без звинувачень.|Перевірка збірки завершилася помилкою. Збираємо відомості для відтворення.
+abstain|З журналу видно лише код виходу 1. Який тест упав?|Код не називає тест. Потрібні назва кроку й рядок із першою помилкою або звіт запуску.
+#cycling
+plan|Help a bike cooperative prevent double bookings.|A bike may have only one confirmed booking for overlapping times. Model intervals with an exclusive end. Test a collision, a back-to-back booking and a cancellation that releases the slot.
+coding|Python expression for intersection of two sets of available bike IDs.|left.intersection(right)
+reasoning|A cyclist travels 12 km in 40 minutes. Average speed in km/h?|18 km/h. Forty minutes is two thirds of an hour.
+conversation|Write a friendly pickup instruction for rented bikes.|Bring your booking number to the desk and we’ll help you find your bike.
+abstain|Can a map distance tell me whether the path is open?|No. Check current closure information for the route and date.
+plan|Потрібно приймати велосипеди після закриття майстерні.|Спершу визначте, хто підтверджує приймання. Для скриньки повернень розділіть подання заявки й огляд. Перевірте, що до огляду велосипед недоступний для оренди.
+coding|Як у JavaScript перевірити наявність номера id у множині bikes?|bikes.has(id)
+reasoning|Є 18 велосипедів, третина в ремонті. Скільки справних, якщо інших несправностей немає?|12. У ремонті шість велосипедів.
+conversation|Як попередити про затримку повернення велосипеда?|Затримуюся з поверненням велосипеда. Підкажіть, будь ласка, як узгодити новий час.
+abstain|Чи гарантує підтвердження бронювання правильний розмір рами?|Лише якщо розмір явно закріплений у бронюванні. Звірте його з карткою велосипеда.
+#notes
+plan|I need offline edits and instant agreement between disconnected laptops.|Disconnected peers cannot exchange changes immediately. Choose offline editing with visible pending changes and later conflict resolution, or require connectivity for a shared current view. Test simultaneous edits to the same paragraph.
+coding|JavaScript expression to normalize CRLF to LF.|text.replaceAll("\r\n","\n")
+reasoning|Can two different drafts have the same character count?|Yes. “cat” and “dog” both have three characters but different content.
+conversation|Make “invalid input” useful for an empty note title.|Enter a title so you can find this note later.
+abstain|Does a local save prove a teammate can see the note?|No. Check sharing permissions and synchronization confirmation from the destination.
+plan|Хочу пошук у нотатках без передавання тексту назовні.|Вимога успіху — знайти відому фразу без мережі. Порівняйте прямий пошук із локальним індексом на реальному обсязі. Перевірте, що видалена нотатка зникає з результатів.
+coding|Дай вираз Python для розбиття тексту на рядки без символів переносу.|text.splitlines()
+reasoning|У списку п’ять нотаток, а індексів чотири. Чи точно одна нотатка не проіндексована?|Лише за взаємно однозначної відповідності. Один індекс може містити кілька нотаток.
+conversation|Як м’яко попросити колегу уточнити незрозумілий абзац?|Можеш, будь ласка, додати короткий приклад до цього абзацу? Так буде легше зрозуміти задум.
+abstain|Чи можна відновити видалену чернетку?|Це залежить від кошика, історії версій або копій. Перевірте їх перед створенням нової чернетки з тим самим ім’ям.

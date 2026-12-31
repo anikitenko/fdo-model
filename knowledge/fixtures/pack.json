@@ -1,0 +1,45 @@
+{
+  "schema": "pack/v2",
+  "id": "fictional",
+  "version": "1.0.0",
+  "audience": "public",
+  "product": "1.0.0",
+  "claims": [
+    {
+      "id": "vague",
+      "status": "unknown",
+      "text": "No release evidence for the fictional Amber board.",
+      "supersedes": null,
+      "effective": "2026-01-01",
+      "expires": "2027-01-01",
+      "locator": "brief/fictional-vague",
+      "revision": "fixture-v1",
+      "digest": "cca90b2b23d250ffea1fc01b9b7db5c40eec208a5de4ea26e83f07ca5b6b5a4f",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "proposal",
+      "status": "planned",
+      "text": "The fictional Amber board is proposed.",
+      "supersedes": "vague",
+      "effective": "2026-02-01",
+      "expires": "2027-01-01",
+      "locator": "brief/fictional-proposal",
+      "revision": "fixture-v1",
+      "digest": "e79823506d004bbda40755d8b5612a742d5cc8c3e79204437bebf7c0db016a75",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "launch",
+      "status": "shipped",
+      "text": "Fictional fixture release 1.0 includes the Amber board.",
+      "supersedes": "proposal",
+      "effective": "2026-03-01",
+      "expires": "2027-01-01",
+      "locator": "release/fictional-launch",
+      "revision": "fixture-v1",
+      "digest": "6d892b31f072a89fc7a9d3fcf4f78bda27d5e452938eed722630685cecaa250f",
+      "license": "CC0-1.0"
+    }
+  ]
+}

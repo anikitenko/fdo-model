@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "split",
+    "caseDigest",
+    "arm",
+    "outcome",
+    "cause",
+    "score"
+  ],
+  "properties": {
+    "schema": {
+      "const": "result/v2"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+    },
+    "split": {
+      "enum": [
+        "validation",
+        "development",
+        "final"
+      ]
+    },
+    "caseDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "arm": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "pending"
+      ]
+    },
+    "cause": {
+      "enum": [
+        "ok",
+        "review",
+        "quality",
+        "format",
+        "runtime",
+        "cancelled",
+        "budget",
+        "sdk",
+        "prerequisite",
+        "policy"
+      ]
+    },
+    "score": {
+      "enum": [
+        0,
+        1,
+        null
+      ]
+    }
+  }
+}

@@ -22,4 +22,4 @@ jobs:
           npm --version
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
-      - run: node tools/build.js withdraw domain
+      - run: node tools/build.js drill domain

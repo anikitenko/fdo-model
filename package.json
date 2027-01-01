@@ -7,6 +7,11 @@
     "node": ">=26.15.1 <27"
   },
   "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.21.3",
+      "onFail": "error"
+    },
     "runtime": {
       "name": "node",
       "version": "26.15.1",
@@ -16,11 +21,12 @@
   "scripts": {
     "validate": "node tools/validate.js",
     "test": "node --test",
-    "check": "npm run validate && npm test && npm run verify",
+    "check": "node tools/runtime.js && npm run validate && npm test && npm run verify",
     "build": "node tools/build.js",
     "verify": "node tools/build.js verify"
   },
   "devDependencies": {
+    "acorn": "8.16.0",
     "ajv": "8.20.0"
   }
 }

@@ -1,0 +1,86 @@
+[
+  {
+    "runId": "plain-a",
+    "arm": "A",
+    "proof": "19057e35ad5f44bd7b28ca721ad007f05c426ce257894359e1428ec601657c85",
+    "protocol": "47505efa7a3db5256eaf4cf3ea2023eb9a9f6224eed794ed023c072e9ac5256c",
+    "resources": "d155b58d16f6245ecf76b73c38a1c85d0c002e04e295068c0977853400ea32db"
+  },
+  {
+    "runId": "plain-b",
+    "arm": "B",
+    "proof": "d090f898d2490f76989cf3f691a1a65ce25818d05682aacc3f23b1754bc5d33c",
+    "protocol": "11e55962caf62eaf2cbbd5238de7679c8d4bcf6717c81761e67f34e675fc1cc6",
+    "resources": "3907788ec7b5fc664446facca4d8a17c3f38201055d6ae008d575ec8c747d65a"
+  },
+  {
+    "runId": "plain-c",
+    "arm": "C",
+    "proof": "f4b5c8d2a838dc2a40e83890ef5269c07b11bae9de26a98987540cb470e22e87",
+    "protocol": "1a5b87ca378973b252260676882bea0c74e6fc7e9345bbc14f30928fbb448398",
+    "resources": "9346aad4133757108c14762d1167c2d3b5cf6c0c47204bf79d01523a054afe60"
+  },
+  {
+    "runId": "full-b",
+    "arm": "B",
+    "proof": "9cb44767d7d1ee4318446953a6b4c03d865195c7742a0963218eb628e6d8f63e",
+    "protocol": "f65bd364b83bb36e72bfdeb09621d83d0fbda64eea9cf1a1c34ed065b9d2d6fc",
+    "resources": "ae4d00d943d29b9b0b600a72467bcf791e37246ea61a1f1c223f83f0161d9aad"
+  },
+  {
+    "runId": "full-c",
+    "arm": "C",
+    "proof": "d28decfd4b1e5bd978cbfdcb4d2bd2476537cc1b1cfac8c93d468df8524a065a",
+    "protocol": "3c1f85a56baf963f19617027ab10cd56fe6d8e3918a6b89b100c9759ad944e09",
+    "resources": "d0a00ec23d701a39e71f6eb99f29761d64f69d7f38e6fe6dca9d46d79292ae32"
+  },
+  {
+    "runId": "adapted-c",
+    "arm": "C",
+    "proof": "3b8c7d66e4442196358666db808e3e150e88781f64b7f22e35e15f82bfa8a0dc",
+    "protocol": "4daf03d65fda451fbaa85ea90967d2f18ac1ae6bacc70978388507ac777a7948",
+    "resources": "76ed938ed67f4930638b74355861a3ff22a37de70a241179557f470b81fd7aa4"
+  },
+  {
+    "runId": "loss-2-b",
+    "arm": "B",
+    "proof": "344c838425be207a99cd4c04accc76a53c7ff65fe113f4b4ef6428e5abadaaad",
+    "protocol": "281eee82c799366d4a678025fd528fd67f27ea87d3b3b55e9f463de1553290cc",
+    "resources": "b7943919e2fbc78e5c7751ef6eb9cae4adde6065b999ec6267daadf89e86f8eb"
+  },
+  {
+    "runId": "loss-3-b",
+    "arm": "B",
+    "proof": "122eb9f0ebd7c60e80364c061c0c4742d467f68f17a9752656f00e39e749a4e6",
+    "protocol": "40510fc748d20a9000a7a385c8dc1992861beb45cd255e6cee92e8368e8b2615",
+    "resources": "57bf2763be40b6d7850fd56d593293a8ee4b8c5721c9ace968e4041b2a91e16c"
+  },
+  {
+    "runId": "cost-b",
+    "arm": "B",
+    "proof": "61d6908d7603ca1c9de270442a0d8e10439a5b09c8a167101c20c6ce62821102",
+    "protocol": "7b300592eb9322ce4db7c9be1107d502db2bac589d98f6655ec031f14ecbd813",
+    "resources": "48d273d17bb3d7e8d12319ec8cf8ab1dc68f26d650750ad0f634c45740c4ef66"
+  },
+  {
+    "runId": "plan-b",
+    "arm": "B",
+    "proof": "e99fd13d110f426b6b1c584729700cffb60bda80d05d827f6b258e05c41c4366",
+    "protocol": "6b7730670b75f2d8a856ac1a74da3999d54c1df0e83962e5b58fda6b8362e32f",
+    "resources": "92da1c54a9907d4dbdc60448a3056a423a074217d7946a86b4231a22d08c29de"
+  },
+  {
+    "runId": "failed-protocol-b",
+    "arm": "B",
+    "proof": "6e141040e61b90eaeec86bd7fb2f77ead0e90d66619f320a45e6e15c2807032a",
+    "protocol": "2ba2cd29bb4d6ad9ef6b14255b855d2c9a5a0e3dc77feaa0f715548092a6050d",
+    "resources": "2beacb6f6338a2ae1fd8d8a76be9f3d5fa5982cde92dcf4cedb1a6feac61ce7e"
+  },
+  {
+    "runId": "failed-resources-b",
+    "arm": "B",
+    "proof": "ce9be8c5a3311696d382b7e8440bd949359878baa537e4af1e0e8eb535648030",
+    "protocol": "295c90695e6f403cdd600c2f37fa63d0ed51ba6e1c68ea1bd9c5e3878f23b986",
+    "resources": "66a7ce65eebc365dc2e7398973a9bbfa115d06000a4e5dad3b6fd061c892da18"
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "capture",
+    "origin",
+    "arm",
+    "qualified",
+    "disposition",
+    "rows",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "measurement/v3"
+    },
+    "capture": {
+      "$ref": "#/$defs/digest"
+    },
+    "origin": {
+      "enum": [
+        "simulation",
+        "packaged"
+      ]
+    },
+    "arm": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "qualified": {
+      "const": false
+    },
+    "disposition": {
+      "enum": [
+        "pending",
+        "fixture-only"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "attempts",
+          "firstPass",
+          "score",
+          "cause",
+          "receipt",
+          "causes",
+          "secondary",
+          "violations"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "firstPass": {
+            "type": "boolean"
+          },
+          "score": {
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          },
+          "cause": {
+            "$ref": "#/$defs/id"
+          },
+          "receipt": {
+            "$ref": "#/$defs/digest"
+          },
+          "causes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "secondary": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          },
+          "violations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 80,
+      "maxItems": 80
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

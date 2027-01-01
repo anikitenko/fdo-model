@@ -1,3 +1,5 @@
+// Phase 2 simulation for historical tests only. No production command uses this projection.
+// All real builds go through snapshot.js and the retained authority.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -14,8 +16,10 @@ import {
   schema,
 } from './common.js';
 import { partition, contamination, normalize } from './split.js';
-import { parsePilot, expand } from './pilot.js';
+import { archive } from './history.js';
 import { validation } from './panels.js';
+import { findings, reserve } from './exclusion.js';
+import { inputs } from './snapshot.js';
 
 const pilot = join(root, 'datasets/pilot');
 const inventorySchema = schema('inventory');
@@ -46,13 +50,16 @@ function intake(dir, inventory) {
       s.license === 'NOASSERTION';
     const cleared =
       s.scope === 'public-stable-training' &&
-      ['licensed', 'authorized', 'synthetic'].includes(s.origin) &&
+      s.origin === 'synthetic' &&
       ['MIT', 'ISC', 'Apache-2.0', 'CC0-1.0'].includes(s.license) &&
-      /^approved-[a-z0-9-]+$/.test(s.review);
+      s.review === 'approved-test' &&
+      s.notice === 'Test-only simulated rights';
     requireThat(draft || cleared, 'Ineligible source scope');
     requireThat(
       !s.file.endsWith('.txt') ||
-        (dir === pilot && draft && ['domain', 'general', 'uncertainty', 'decisions'].includes(s.id)),
+        (dir === pilot &&
+          draft &&
+          ['domain', 'general', 'uncertainty', 'decisions'].includes(s.id)),
       'Pilot is permanently draft-only',
     );
     files[s.file] = supplied(dir, s.file, s.sha256);
@@ -61,7 +68,11 @@ function intake(dir, inventory) {
   for (const e of inventory.exclusions) {
     exact(e, 'id reason count');
     requireThat(
-      id(e.id) && id(e.reason) && Number.isSafeInteger(e.count) && e.count > 0 && !sources.has(e.id),
+      id(e.id) &&
+        id(e.reason) &&
+        Number.isSafeInteger(e.count) &&
+        e.count > 0 &&
+        !sources.has(e.id),
       'Invalid exclusion',
     );
   }
@@ -88,8 +99,41 @@ export function build({
   panels = [...validation(), ...json('evaluations/development/tasks.json')],
   withdraw = [],
 } = {}) {
+  requireThat(process.env.NODE_TEST_CONTEXT, 'Retired v2 simulation');
   const { files, sources } = intake(dir, inventory);
-  const families = files['domain.txt'] ? parsePilot(files) : [];
+  const families = [];
+  if (dir === pilot) {
+    const { drafts, inventory: prior } = archive();
+    requireThat(hash(inventory.sources) === hash(prior.sources), 'Stale decision');
+    requireThat(!inventory.decisions.length, 'Missing rights');
+    const active = drafts.filter((r) => !r.parents.some((s) => withdraw.includes(s)));
+    for (const s of withdraw) requireThat(sources.has(s), 'Unknown withdrawal');
+    const candidates = drafts.map((r) =>
+      active.includes(r) ? r : { ...r, disposition: 'withdrawn' },
+    );
+    return {
+      candidates,
+      training: [],
+      split: Object.fromEntries(drafts.map((r) => [r.family, r.split])),
+      reverse: Object.fromEntries(
+        [...sources.keys()].map((s) => [
+          s,
+          drafts.filter((r) => r.parents.includes(s)).map((r) => r.id),
+        ]),
+      ),
+      card: {
+        drafts: {
+          bucket: countBy(active, 'bucket'),
+          language: countBy(active, 'language'),
+          families: countBy(active, 'family'),
+          domainShare: active.filter((r) => r.bucket === 'domain').length / active.length,
+        },
+        disposition: countBy(candidates, 'disposition'),
+        eligible: { domainShare: null },
+        exclusions: prior.exclusions,
+      },
+    };
+  }
   for (const source of sources.values()) {
     if (source.file.endsWith('.json')) families.push(...localFamilies(source, files[source.file]));
   }
@@ -101,7 +145,8 @@ export function build({
     lineage.set(s.id, ancestors);
     if (ancestors.some((p) => removed.has(p))) removed.add(s.id);
   }
-  for (const f of families) f.parents = [...new Set(f.parents.flatMap((p) => lineage.get(p)))].sort();
+  for (const f of families)
+    f.parents = [...new Set(f.parents.flatMap((p) => lineage.get(p)))].sort();
   const groups = families.map((f) => ({
     family: f.family,
     split: 'train',
@@ -151,14 +196,15 @@ export function build({
     for (const item of [fixture.mandatory, fixture.optional])
       if (item) reserved.add(normalize(item.declaration));
   }
-  for (const claim of json('knowledge/fixtures/pack.json').claims) reserved.add(normalize(claim.text));
+  for (const claim of json('knowledge/fixtures/pack.json').claims)
+    reserved.add(normalize(claim.text));
   for (const result of json('evaluations/development/observations.json')) {
     if (result.observation.text.length > 1) reserved.add(normalize(result.observation.text));
   }
   const protectedSpans = [...reserved].filter((x) => x.length >= 18);
   const rows = [];
   for (const f of families) {
-    const tasks = f.tasks ?? expand({ ...f, boundary: parseInt(hash(f.family).slice(0, 4), 16) % 8 });
+    const tasks = f.tasks;
     for (const [i, t] of tasks.entries()) {
       requireThat(
         ['en', 'uk'].includes(t.language) &&
@@ -222,6 +268,9 @@ export function build({
   const flagged = new Set(review.flatMap(([a, b]) => [a, b]));
   for (const row of candidates)
     if (flagged.has(row.id) && row.disposition === 'accepted') row.disposition = 'pending';
+  const bank = reserve(inputs().boundary.protectedEntries);
+  for (const row of candidates)
+    if (row.disposition === 'accepted' && findings(row, bank).length) row.disposition = 'pending';
   const eligible = candidates.filter((r) => r.disposition === 'accepted' && r.split === 'train');
   const training = eligible.map((r) => ({
     messages: [

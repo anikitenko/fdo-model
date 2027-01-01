@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "header",
+    "observations",
+    "probes",
+    "receipt"
+  ],
+  "properties": {
+    "schema": {
+      "const": "run/v3"
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "origin",
+        "startedUtc",
+        "suiteDigest",
+        "arm",
+        "artifact",
+        "base",
+        "adapter",
+        "controls"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "enum": [
+            "simulation",
+            "packaged"
+          ]
+        },
+        "startedUtc": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 512
+        },
+        "suiteDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "arm": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "artifact": {
+          "$ref": "#/$defs/digest"
+        },
+        "base": {
+          "$ref": "#/$defs/digest"
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "settingsDigest",
+            "route",
+            "runtime",
+            "sdk",
+            "fdo",
+            "device",
+            "template",
+            "tokenizer",
+            "converter",
+            "quantization",
+            "packs",
+            "permissions",
+            "ramBytes",
+            "vramBytes",
+            "context",
+            "standaloneOutput",
+            "pluginReserve",
+            "timeoutMs",
+            "maxRepairs"
+          ],
+          "properties": {
+            "profile": {
+              "$ref": "#/$defs/digest"
+            },
+            "settingsDigest": {
+              "$ref": "#/$defs/digest"
+            },
+            "route": {
+              "const": "ollama-native"
+            },
+            "runtime": {
+              "$ref": "#/$defs/digest"
+            },
+            "sdk": {
+              "$ref": "#/$defs/digest"
+            },
+            "fdo": {
+              "$ref": "#/$defs/digest"
+            },
+            "device": {
+              "$ref": "#/$defs/digest"
+            },
+            "template": {
+              "$ref": "#/$defs/digest"
+            },
+            "tokenizer": {
+              "$ref": "#/$defs/digest"
+            },
+            "converter": {
+              "$ref": "#/$defs/digest"
+            },
+            "quantization": {
+              "const": "Q4_K_M"
+            },
+            "packs": {
+              "$ref": "#/$defs/digest"
+            },
+            "permissions": {
+              "$ref": "#/$defs/digest"
+            },
+            "ramBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "vramBytes": {
+              "$ref": "#/$defs/number"
+            },
+            "context": {
+              "const": 16384
+            },
+            "standaloneOutput": {
+              "const": 1024
+            },
+            "pluginReserve": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "maxRepairs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "attempts",
+          "reviews"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "runDigest",
+                "caseDigest",
+                "requestDigest",
+                "workspaceDigest",
+                "protectedDigest",
+                "sdkDigest",
+                "traceDigest",
+                "wireDigest",
+                "previous",
+                "sequence",
+                "status",
+                "dispatches",
+                "correctiveDispatches",
+                "transportRetries",
+                "localRewrites",
+                "output",
+                "metrics",
+                "host",
+                "violations"
+              ],
+              "properties": {
+                "runDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "caseDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "requestDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "workspaceDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "protectedDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "sdkDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "traceDigest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "wireDigest": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/digest"
+                    }
+                  ]
+                },
+                "previous": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/digest"
+                    }
+                  ]
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "status": {
+                  "enum": [
+                    "complete",
+                    "sdk",
+                    "budget",
+                    "runtime",
+                    "transport",
+                    "adapter",
+                    "parser",
+                    "template",
+                    "harness",
+                    "admission",
+                    "format",
+                    "policy",
+                    "cancelled",
+                    "prerequisite",
+                    "timeout",
+                    "oom",
+                    "host"
+                  ]
+                },
+                "dispatches": {
+                  "$ref": "#/$defs/number"
+                },
+                "correctiveDispatches": {
+                  "$ref": "#/$defs/number"
+                },
+                "transportRetries": {
+                  "$ref": "#/$defs/number"
+                },
+                "localRewrites": {
+                  "$ref": "#/$defs/number"
+                },
+                "output": {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                "metrics": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ms",
+                    "firstTokenMs",
+                    "approvalMs",
+                    "input",
+                    "output",
+                    "reasoning",
+                    "ram",
+                    "vram",
+                    "swapGrowth",
+                    "server",
+                    "electron",
+                    "helpers",
+                    "weights",
+                    "backend"
+                  ],
+                  "properties": {
+                    "ms": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "firstTokenMs": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/number"
+                        }
+                      ]
+                    },
+                    "approvalMs": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "input": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "output": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "reasoning": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "ram": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "vram": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "swapGrowth": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "server": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "electron": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "helpers": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "weights": {
+                      "$ref": "#/$defs/number"
+                    },
+                    "backend": {
+                      "$ref": "#/$defs/number"
+                    }
+                  }
+                },
+                "host": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "event",
+                        "workspaceAfter",
+                        "assertionDigest",
+                        "assertions",
+                        "baselineFailed",
+                        "steps",
+                        "lateWrites",
+                        "cancelMs"
+                      ],
+                      "properties": {
+                        "event": {
+                          "$ref": "#/$defs/id"
+                        },
+                        "workspaceAfter": {
+                          "$ref": "#/$defs/digest"
+                        },
+                        "assertionDigest": {
+                          "$ref": "#/$defs/digest"
+                        },
+                        "assertions": {
+                          "type": "object",
+                          "propertyNames": {
+                            "pattern": "^[a-zA-Z0-9._:-]+$"
+                          },
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        },
+                        "baselineFailed": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/id"
+                          },
+                          "minItems": 0
+                        },
+                        "steps": {
+                          "type": "object",
+                          "propertyNames": {
+                            "pattern": "^[a-zA-Z0-9._:-]+$"
+                          },
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        },
+                        "lateWrites": {
+                          "$ref": "#/$defs/number"
+                        },
+                        "cancelMs": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "$ref": "#/$defs/number"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "violations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "minItems": 0
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "reviewer",
+                "blinded",
+                "binding",
+                "predicates",
+                "evidence"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "reviewer",
+                    "adjudicator"
+                  ]
+                },
+                "reviewer": {
+                  "$ref": "#/$defs/id"
+                },
+                "blinded": {
+                  "const": true
+                },
+                "binding": {
+                  "$ref": "#/$defs/digest"
+                },
+                "predicates": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[a-zA-Z0-9._:-]+$"
+                  },
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                },
+                "evidence": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 512
+                  }
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 3
+          }
+        }
+      },
+      "minItems": 80,
+      "maxItems": 80
+    },
+    "probes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coldMs",
+        "warmFirstMs",
+        "protocol",
+        "traceDigest"
+      ],
+      "properties": {
+        "coldMs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "warmFirstMs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 20,
+          "maxItems": 20
+        },
+        "protocol": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-zA-Z0-9._:-]+$"
+          },
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "traceDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capture",
+        "operator",
+        "reviewer",
+        "proofDigest"
+      ],
+      "properties": {
+        "capture": {
+          "$ref": "#/$defs/digest"
+        },
+        "operator": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/id"
+        },
+        "proofDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 80,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "required": [
+              "execution",
+              "review"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "execution": {
+                "$ref": "#/$defs/digest"
+              },
+              "review": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

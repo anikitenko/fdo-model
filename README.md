@@ -2,12 +2,13 @@
 
 **FDO-3B** is the working name for a standalone local language model from the developer of FDO. The intended download is an adapted, quantized model with its own version, license bundle, checksums and model card. The name leaves the parameter count open.
 
-**Phase 2 · offline infrastructure ready for independent review.** There are no weights, trained adapters, inference results or supported hardware claims. The governing plan is [FDO epic #159](https://github.com/anikitenko/fdo/issues/159) (revision read 2026-12-31, updated 11:19:23 UTC). The [working-backwards brief](docs/product.md) also applies to general users who have never installed FDO.
+**Phase 2A.3 · protected-program exclusion correction ready for independent review.** There are no weights, trained adapters, inference results or supported hardware claims. The governing plan is [FDO epic #159](https://github.com/anikitenko/fdo/issues/159) (revision read 2026-12-31, updated 11:19:23 UTC). The [working-backwards brief](docs/product.md) also applies to general users who have never installed FDO.
 
 | Review area | Current evidence |
 | --- | --- |
-| [Pilot and data card](datasets/pilot/README.md) | 500 pending drafts, 50 families, 400 domain / 100 general, **zero eligible**. No verified repair traces. |
-| [Qualification and ablation](evaluations/PHASE2.md) | 13 offline observations, 80 validation drafts, [80 final slots](evaluations/final/README.md) awaiting independent authorship, approval and custody. |
+| [2A.3 exclusion checks](docs/phase-2a-3.md), [2A.2 delta](docs/phase-2a-2.md), [2A.1 review record](docs/phase-2a-1.md) and [2A map](docs/phase-2a.md) | [Retained authority](datasets/authority/README.md), prospective v3 receipts and Q1 checks. |
+| [Historical data card](datasets/pilot/README.md) and [Phase 2B intake](datasets/phase-2b.md) | 500 pending drafts, 50 families, 400 nominal domain / 100 general, **zero eligible**. No verified repair traces. |
+| [Measurement](evaluations/measurement.md) and [oracles](evaluations/oracles.md) | 13 offline observations, 80 synthetic validation cases, [80 final slots](evaluations/final/README.md) awaiting independent authorship, approval and custody. |
 | [Pack and SDK fixtures](knowledge/README.md) | Synthetic controls only. No approved public packs. |
 | [Next baseline](docs/phase-3.md) | Three pinned, unranked candidates. Acquisition and live inference remain separate authorization gates. |
 
@@ -30,15 +31,15 @@ node tools/runtime.js
 npm --version
 npm ci --ignore-scripts --no-audit --no-fund
 npm run check
-node tools/build.js withdraw domain
+node tools/build.js drill domain
 git diff --check
 ```
 
-The package declares `>=26.15.1 <27` compatibility. Development scripts and CI require the exact pin for repeatable checks. Snapshot manifests record the actual Node and npm versions alongside input digests. To reproduce the frozen environment, compare both versions with [the qualification manifest](evaluations/freeze.json). Ajv is the only direct development dependency. No Python environment, GPU, FDO checkout or provider is required. Future ML tooling will pin Python and its dependencies separately.
+The package declares `>=26.15.1 <27` compatibility. Development scripts and CI require the exact pin for repeatable checks. Snapshot manifests record the actual Node and npm versions alongside input digests. To reproduce the frozen environment, compare both versions with [the qualification manifest](evaluations/freeze.json). Ajv validates schemas and Acorn parses bounded controller spans without running supplied JavaScript. No Python environment, GPU, FDO checkout or provider is required. Future ML tooling will pin Python and its dependencies separately.
 
-Only installation needs registry access on a cold cache. Add `--offline` to `npm ci` with the locked packages cached. After setup, `npm run validate` prints split counts and the observed domain share. `npm test` runs positive and rejection tests. Neither command fetches data, invokes a model or exports training files. Git's ordinary diff check covers tracked changes only.
+Only installation needs registry access on a cold cache. Add `--offline` to `npm ci` with the locked packages cached. After setup, `npm run validate` prints split counts and the observed domain share. `npm test` runs positive and rejection tests. Tests use temporary synthetic keys and mock train projections under ignored `.local/`. No approval enters the project registry. Git's ordinary diff check covers tracked changes only.
 
-`npm run check` runs the original example checks, the complete offline test suite and `npm run verify`. Verification compares hashes across two clean output directories. `npm run build` writes a single snapshot under ignored `.local/`. The withdrawal command creates a separate snapshot with 400 dependent drafts withheld. No prior snapshot is overwritten.
+`npm run check` runs the original example checks, the complete offline test suite and `npm run verify`. Verification compares hashes across two clean output directories. `npm run build` writes a single snapshot under ignored `.local/`. The drill replays a copied registry twice with 400 dependent drafts withheld. The separate `withdraw` subcommand permanently records source withdrawal. Do not use it as a smoke test. Treat snapshots as internal mixed-scope audit data. Only the current `train.jsonl` is a training projection, presently empty.
 
 The original seven Phase 1 fixtures are **example-only**, visible to everyone and ineligible for fitting or real qualification. The 80% target measures a proposed data mixture. It says nothing about skills.
 
@@ -54,4 +55,4 @@ The original seven Phase 1 fixtures are **example-only**, visible to everyone an
 | What would ship? | [Distribution and rollback](distribution/README.md), [model card template](model-cards/TEMPLATE.md) |
 | What comes next? | [Nine phases and Phase 2 checklist](docs/roadmap.md) |
 
-Start with the [original validator](tools/corpus.js), [factory](tools/lib/factory.js) and [offline runner](tools/evaluate.js). Keep private material outside this repository. No license is granted here for redistribution of upstream artifacts or example training use. Model downloads, training, hosted inference, paid compute and publication are outside this phase.
+Start with the [original validator](tools/corpus.js), [snapshot writer](tools/lib/snapshot.js) and [offline runner](tools/evaluate.js). Keep private material outside this repository. No license is granted here for redistribution of upstream artifacts or example training use. Model downloads, training, hosted inference, paid compute and publication are outside this phase.

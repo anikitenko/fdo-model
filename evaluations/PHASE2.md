@@ -2,7 +2,9 @@
 
 [Q1](README.md) remains the gate contract. Versioned [cases](../schemas/v2/case.json), [results](../schemas/v2/result.json), [settings](ablation.json), scorer and panel are bound by the snapshot. The figures below describe drafted tasks and fixture executions only.
 
-## Reproduction
+> **Historical v2 protocol.** For current command formats and evidence requirements see [measurement v3](measurement.md) and [validation oracles](oracles.md). The Q1 gates and prospective A/B/C thresholds below still apply.
+
+## Reproduction at checkpoint 8a72a93
 
 ```sh
 npm run verify

@@ -34,7 +34,7 @@ const concepts = [
   /cancel|скасув/u,
   /retry|повторити/u,
 ];
-function topics(prompt) {
+export function topics(prompt) {
   const words = normalize(prompt);
   return concepts.flatMap((pattern, i) => (pattern.test(words) ? [i] : []));
 }

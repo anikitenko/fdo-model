@@ -1,0 +1,23 @@
+[
+  {
+    "current": "301a6ec8598aa63a91a8e93f94f1063805db97018001daa4df165c8aa1f6ef50",
+    "previous": [
+      "evaluation-code",
+      "function catalog([a, b]) {\n  const issues = [];\n  const params = (x) => (x.match(/\\{\\w+\\}/g) ?? []).sort().join();\n  for (const key of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()) {\n    if (!Object.hasOwn(a, key) || !Object.hasOwn(b, key)) issues.push(key + ':missing');\n    else if (!a[key] || !b[key]) issues.push(key + ':empty');\n    else if (params(a[key]) !== params(b[key])) issues.push(key + ':args');\n  }\n  return issues;\n}"
+    ]
+  },
+  {
+    "current": "dda702328ad63fc081933700ec9b7f0c870a342aa1e276ad3f88923f9aad739d",
+    "previous": [
+      "evaluation-material",
+      "d7850c6825d27914cf6875d057103a7829ec79af95117043e52e89c48ee9ba7a"
+    ]
+  },
+  {
+    "current": "289f883ddcea26211aab3073e85fe2fd0feceaeada49ffb950fa5b4ad52ded37",
+    "previous": [
+      "evaluation-material",
+      "94fb24055dd96988d5453bd7376b8617f1b5cbe1a6e8e9510fe5fd5349cd69a7"
+    ]
+  }
+]

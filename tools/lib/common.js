@@ -31,7 +31,8 @@ export function exact(obj, fields) {
   requireThat(
     obj &&
       typeof obj === 'object' &&
-      Object.keys(obj).sort().join(' ') === fields.split(' ').sort().join(' '),
+      !Array.isArray(obj) &&
+      canonical(Object.keys(obj).sort()) === canonical(fields.split(' ').sort()),
     'Unexpected fields',
   );
 }

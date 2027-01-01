@@ -2,6 +2,8 @@
 
 Each phase produces reviewable evidence. A stop condition blocks promotion until addressed. Nothing here authorizes spending, model downloads, hosted inference, training or publication.
 
+The [Phase 2A correction map](phase-2a.md) and [Phase 2B curation plan](../datasets/phase-2b.md) track the current offline work. The original Phase 2 checklist below remains historical context.
+
 | Phase | Exit evidence | Stop when |
 | --- | --- | --- |
 | 1 · Architecture and qualification | Reviewed sources, two candidates, rights screen, working-backwards policy, offline example and frozen prospective gates | Missing contract, unverifiable assumption presented as fact or failed data tests |
